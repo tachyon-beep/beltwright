@@ -298,9 +298,25 @@ export function createRenderer(
     renderer.setSize(width, height, false);
     viewWidth = width;
     viewHeight = height;
-    stationCamera.aspect = width / height;
+    const aspect = width / height;
+    stationCamera.aspect = aspect;
     stationCamera.updateProjectionMatrix();
-    sectorCamera.aspect = width / height;
+    sectorCamera.aspect = aspect;
+    // The sector scene reads best at 3:2 and wider (1920×1080 lands here).
+    // On the app's narrower stage, widen the vertical FOV slightly to keep
+    // edge sites (The Drydock Wreck, Port Meridian) in shot without shrinking
+    // the composition to a 16:9 reference.
+    const sectorReferenceAspect = 1.5;
+    sectorCamera.fov =
+      aspect >= sectorReferenceAspect
+        ? 33
+        : THREE.MathUtils.radToDeg(
+            2 *
+              Math.atan(
+                Math.tan(THREE.MathUtils.degToRad(33) / 2) *
+                  (sectorReferenceAspect / aspect),
+              ),
+          );
     sectorCamera.updateProjectionMatrix();
     overlay?.layout();
     if (lastSnapshot !== null) draw(lastSnapshot);

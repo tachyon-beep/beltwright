@@ -16,6 +16,9 @@ interface LabelEntry {
   y: number;
   visible: boolean;
   selected: boolean;
+  width: number;
+  height: number;
+  measured: boolean;
 }
 
 export interface LabelOverlay {
@@ -73,7 +76,22 @@ export function createLabelOverlay(canvas: HTMLCanvasElement): LabelOverlay | nu
       return;
     }
     entry.element.style.display = 'flex';
-    entry.element.style.transform = `translate(${entry.x}px, ${entry.y}px) translate(-50%, -100%)`;
+    if (!entry.measured) {
+      entry.width = entry.element.offsetWidth;
+      entry.height = entry.element.offsetHeight;
+      entry.measured = true;
+    }
+    // Keep the decorative label fully inside the stage instead of letting the
+    // edge sites/ships clip at narrow canvas widths.
+    const margin = 4;
+    const halfWidth = entry.width / 2;
+    const minX = halfWidth + margin;
+    const maxX = Math.max(minX, canvas.clientWidth - halfWidth - margin);
+    const x = Math.min(Math.max(entry.x, minX), maxX);
+    const minY = entry.height + margin;
+    const maxY = Math.max(minY, canvas.clientHeight - margin);
+    const y = Math.min(Math.max(entry.y, minY), maxY);
+    entry.element.style.transform = `translate(${x}px, ${y}px) translate(-50%, -100%)`;
   }
 
   function layout(): void {
@@ -84,6 +102,7 @@ export function createLabelOverlay(canvas: HTMLCanvasElement): LabelOverlay | nu
     const scale =
       canvas.clientWidth > 0 ? Math.min(1, Math.max(0.78, canvas.clientWidth / 1200)) : 1;
     container.style.setProperty('--bw-render-label-scale', scale.toFixed(3));
+    for (const entry of entries.values()) entry.measured = false;
   }
 
   layout();
@@ -148,13 +167,19 @@ export function createLabelOverlay(canvas: HTMLCanvasElement): LabelOverlay | nu
         y: 0,
         visible: false,
         selected: false,
+        width: 0,
+        height: 0,
+        measured: false,
       };
       entries.set(key, entry);
       applySelected(entry);
     },
     setStatus(key, text) {
       const entry = entries.get(key);
-      if (entry?.status) entry.status.textContent = text;
+      if (entry?.status) {
+        entry.status.textContent = text;
+        entry.measured = false;
+      }
     },
     setSelected(key, selected) {
       const entry = entries.get(key);
