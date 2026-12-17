@@ -212,7 +212,9 @@ describe('checkBuild and build actions', () => {
   it('rejects building after victory', () => {
     const state = fresh();
     state.status = 'victory';
-    expect(checkBuild(state, CONTENT, 'hydro-farm', 0)?.code).toBe('game-over');
+    const rejection = checkBuild(state, CONTENT, 'hydro-farm', 0);
+    expect(rejection?.code).toBe('game-over');
+    expect(rejection?.message).toBe('The run is complete.');
   });
 
   it('throws for an unknown module id (programmer error)', () => {
@@ -284,9 +286,14 @@ describe('dispatch validation', () => {
   it('rejects game-over and unavailable ships', () => {
     const over = fresh();
     over.status = 'victory';
-    expect(
-      checkDispatch(over, CONTENT, { shipId: 'sparrow', siteId: 'ice-belt', missionId: 'ice-run', crewIds: [MARA, IDRIS] })?.code,
-    ).toBe('game-over');
+    const dispatchOver = checkDispatch(over, CONTENT, {
+      shipId: 'sparrow',
+      siteId: 'ice-belt',
+      missionId: 'ice-run',
+      crewIds: [MARA, IDRIS],
+    });
+    expect(dispatchOver?.code).toBe('game-over');
+    expect(dispatchOver?.message).toBe('The run is complete.');
 
     const away = dispatch(fresh(), CONTENT, 'sparrow', 'ice-belt', 'ice-run', [MARA, IDRIS]);
     expect(
@@ -1021,6 +1028,7 @@ describe('objectives and victory', () => {
     expect(rejected.state).toBe(script.state);
     expect(rejected.events).toEqual([]);
     expect(rejected.rejection?.code).toBe('game-over');
+    expect(rejected.rejection?.message).toBe('The run is complete.');
   });
 
   it('reaches victory in 30 days with the starter content', () => {

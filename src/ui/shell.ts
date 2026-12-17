@@ -287,7 +287,7 @@ export function createAppShell(root: HTMLElement, content: Content): AppShell {
           <div class="stage-hud stage-hud-bottom">
             <span class="stage-hint" data-ref="stageHint"></span>
           </div>
-          <div class="onboarding" data-testid="onboarding-overlay" data-ref="onboardingOverlay" role="dialog" aria-labelledby="onboarding-title" hidden>
+          <div class="onboarding" data-testid="onboarding-overlay" data-ref="onboardingOverlay" role="dialog" aria-modal="false" aria-labelledby="onboarding-title" hidden>
             <p class="onboarding-progress" data-ref="onboardingProgress"></p>
             <h2 id="onboarding-title" class="onboarding-title" data-ref="onboardingTitle"></h2>
             <p class="onboarding-body" data-ref="onboardingBody"></p>
@@ -327,7 +327,7 @@ export function createAppShell(root: HTMLElement, content: Content): AppShell {
       </aside>
     </main>
 
-    <div class="modal" data-testid="help-overlay" data-ref="helpOverlay" role="dialog" aria-labelledby="help-title" hidden>
+    <div class="modal" data-testid="help-overlay" data-ref="helpOverlay" role="dialog" aria-modal="true" aria-labelledby="help-title" hidden>
       <div class="modal-card">
         <p class="eyebrow">Field manual</p>
         <h2 id="help-title">Running Kestrel Station</h2>
@@ -367,7 +367,7 @@ export function createAppShell(root: HTMLElement, content: Content): AppShell {
       </div>
     </div>
 
-    <div class="modal" data-testid="save-confirm-dialog" data-ref="saveDialog" role="dialog" aria-labelledby="save-dialog-title" hidden>
+    <div class="modal" data-testid="save-confirm-dialog" data-ref="saveDialog" role="dialog" aria-modal="true" aria-labelledby="save-dialog-title" hidden>
       <div class="modal-card modal-card-small">
         <p class="eyebrow">One save slot</p>
         <h2 id="save-dialog-title">Overwrite the existing save?</h2>
@@ -379,7 +379,7 @@ export function createAppShell(root: HTMLElement, content: Content): AppShell {
       </div>
     </div>
 
-    <div class="modal" data-testid="victory-overlay" data-ref="victoryOverlay" role="dialog" aria-labelledby="victory-title" hidden>
+    <div class="modal" data-testid="victory-overlay" data-ref="victoryOverlay" role="dialog" aria-modal="true" aria-labelledby="victory-title" hidden>
       <div class="modal-card victory-card">
         <p class="eyebrow">All objectives complete</p>
         <h2 id="victory-title">Kestrel Station secured</h2>

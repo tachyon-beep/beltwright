@@ -19,6 +19,6 @@ export const ONBOARDING_STEPS: readonly OnboardingStep[] = [
   },
   {
     title: 'Objectives & victory',
-    body: 'Four objectives latch as you meet them: stockpile resources, build a smelter and fuel-still, finish missions at three sites, and recover the Drydock Wreck at high morale. Complete all four to secure the station. Save and Load use one browser slot; loading resumes paused.',
+    body: 'Four objectives latch as you meet them: stockpile resources, build a smelter and fuel-still, finish missions at three sites, and recover the Drydock Wreck at high morale. Complete all four to secure the station. The simulation stays paused until you press Resume. Save and Load use one browser slot; loading resumes paused.',
   },
 ];

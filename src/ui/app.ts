@@ -38,6 +38,9 @@ interface OverlayState {
   saveDialog: boolean;
 }
 
+const FOCUSABLE_SELECTOR =
+  'a[href], button, input, select, textarea, [tabindex]:not([tabindex="-1"])';
+
 function dayWord(count: number): string {
   return count === 1 ? 'day' : 'days';
 }
@@ -63,6 +66,52 @@ export function bindApp(shell: AppShell, controller: AppController, content: Con
     saveDialog: false,
   };
   let lastLogHtml: string | null = null;
+
+  /** Only the true modals take focus and make the rest of the app inert. */
+  function activeTrueModal(): HTMLElement | null {
+    if (saveDialogOpen) return shell.ref('saveDialog');
+    if (helpOpen) return shell.ref('helpOverlay');
+    const snapshot = controller.getSnapshot();
+    if (snapshot.state.status === 'victory' && !victoryDismissed) {
+      return shell.ref('victoryOverlay');
+    }
+    return null;
+  }
+
+  function syncInert(): void {
+    const modal = activeTrueModal();
+    for (const child of Array.from(appEl.children)) {
+      if (!(child instanceof HTMLElement)) continue;
+      if (modal === null || child === modal) child.removeAttribute('inert');
+      else child.setAttribute('inert', '');
+    }
+  }
+
+  function focusableIn(container: HTMLElement): HTMLElement[] {
+    return Array.from(container.querySelectorAll<HTMLElement>(FOCUSABLE_SELECTOR)).filter(
+      (element) =>
+        element.closest('[hidden]') === null &&
+        !element.matches(':disabled') &&
+        element.getAttribute('tabindex') !== '-1' &&
+        element.getClientRects().length > 0,
+    );
+  }
+
+  function trapFocus(event: KeyboardEvent, modal: HTMLElement): void {
+    event.preventDefault();
+    const focusable = focusableIn(modal);
+    if (focusable.length === 0) return;
+    const active = document.activeElement;
+    const index = active instanceof HTMLElement ? focusable.indexOf(active) : -1;
+    const nextIndex = event.shiftKey
+      ? index <= 0
+        ? focusable.length - 1
+        : index - 1
+      : index === -1 || index === focusable.length - 1
+        ? 0
+        : index + 1;
+    focusable[nextIndex].focus();
+  }
 
   function render(snapshot: AppSnapshot = controller.getSnapshot()): void {
     const { state, ui } = snapshot;
@@ -117,10 +166,10 @@ export function bindApp(shell: AppShell, controller: AppController, content: Con
     let pauseAria = 'Pause simulation';
     let pauseTitle = 'Pause the simulation (Space)';
     if (victory) {
-      pauseGlyph = '■';
-      pauseLabel = 'Game over';
-      pauseAria = 'Game over';
-      pauseTitle = 'The game is over. Load a save to continue.';
+      pauseGlyph = '✓';
+      pauseLabel = 'Run complete';
+      pauseAria = 'Run complete — station secured';
+      pauseTitle = 'Run complete. Kestrel Station is secured; load a save to start another run.';
     } else if (paused) {
       pauseGlyph = '▶';
       pauseLabel = 'Resume';
@@ -136,7 +185,7 @@ export function bindApp(shell: AppShell, controller: AppController, content: Con
       const button = shell.testEl(`speed-${speed}`) as HTMLButtonElement;
       button.setAttribute('aria-pressed', String(ui.speed === speed));
       button.disabled = victory;
-      button.title = victory ? 'The game is over.' : `Speed ${speed}× (key ${speed})`;
+      button.title = victory ? 'Run complete — speed controls are locked.' : `Speed ${speed}× (key ${speed})`;
     }
     for (const view of ['station', 'sector'] as const) {
       const button = shell.testEl(`view-${view}`) as HTMLButtonElement;
@@ -144,7 +193,9 @@ export function bindApp(shell: AppShell, controller: AppController, content: Con
     }
     const stepDay = shell.testEl('step-day') as HTMLButtonElement;
     stepDay.disabled = victory;
-    stepDay.title = victory ? 'The game is over.' : 'Advance exactly one day (works while paused)';
+    stepDay.title = victory
+      ? 'Run complete — the day no longer advances.'
+      : 'Advance exactly one day (works while paused)';
     setHidden(shell.ref('victoryReopen'), !victory);
 
     // ----- Stage labels -----
@@ -180,7 +231,7 @@ export function bindApp(shell: AppShell, controller: AppController, content: Con
       if (firstEmpty === -1) {
         blockReason = playing
           ? 'The pad is full — no free cells.'
-          : (checkBuild(state, content, moduleId, 0)?.message ?? 'The game is over.');
+          : (checkBuild(state, content, moduleId, 0)?.message ?? 'The run is complete.');
       } else {
         blockReason = checkBuild(state, content, moduleId, firstEmpty)?.message ?? null;
       }
@@ -238,7 +289,7 @@ export function bindApp(shell: AppShell, controller: AppController, content: Con
     let feedbackTone: 'info' | 'ok' | 'error' = 'info';
     let canBuild = false;
     if (!playing) {
-      feedbackText = 'The game is over.';
+      feedbackText = 'The run is complete.';
       feedbackTone = 'error';
     } else if (ghostId === null || ghostDef === null) {
       feedbackText =
@@ -417,7 +468,7 @@ export function bindApp(shell: AppShell, controller: AppController, content: Con
         reason = rejection.message;
       }
     } else if (!playing) {
-      reason = 'The game is over.';
+      reason = 'The run is complete.';
     } else if (shipDef === null && missionDef === null) {
       reason = 'Choose a ship and a mission.';
     } else if (shipDef === null) {
@@ -543,7 +594,7 @@ export function bindApp(shell: AppShell, controller: AppController, content: Con
       setText(shell.ref('onboardingBody'), step.body);
       setText(
         shell.ref('onboardingNext'),
-        stepIndex === ONBOARDING_STEPS.length - 1 ? 'Start playing' : 'Next',
+        stepIndex === ONBOARDING_STEPS.length - 1 ? 'Finish tour' : 'Next',
       );
     }
 
@@ -576,6 +627,7 @@ export function bindApp(shell: AppShell, controller: AppController, content: Con
       help: helpOpen,
       saveDialog: saveDialogOpen,
     };
+    syncInert();
   }
 
   function focusFirstBuildModule(): void {
@@ -875,6 +927,11 @@ export function bindApp(shell: AppShell, controller: AppController, content: Con
   }
 
   function handleKeyDown(event: KeyboardEvent): void {
+    const modal = activeTrueModal();
+    if (event.key === 'Tab' && modal !== null) {
+      trapFocus(event, modal);
+      return;
+    }
     if (event.repeat) return;
     if (event.key === 'Escape') {
       handleEscape(event);
