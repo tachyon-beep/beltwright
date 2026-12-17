@@ -50,7 +50,7 @@ export function checkBuild(
   moduleId: ModuleId,
   cell: number,
 ): Rejection | null {
-  if (state.status !== 'playing') return reject('game-over', 'The game is over.');
+  if (state.status !== 'playing') return reject('game-over', 'The run is complete.');
   if (!Number.isInteger(cell) || cell < 0 || cell >= GRID_CELL_COUNT) {
     return reject('cell-unavailable', `Choose a pad cell from 0 to ${GRID_CELL_COUNT - 1}.`);
   }
@@ -83,7 +83,7 @@ export function checkDispatch(
   content: Content,
   cmd: DispatchCommand,
 ): Rejection | null {
-  if (state.status !== 'playing') return reject('game-over', 'The game is over.');
+  if (state.status !== 'playing') return reject('game-over', 'The run is complete.');
 
   const shipDef: ShipDef | undefined = Object.hasOwn(content.ships, cmd.shipId)
     ? content.ships[cmd.shipId]
