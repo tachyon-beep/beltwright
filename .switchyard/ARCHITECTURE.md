@@ -70,9 +70,9 @@ interface Rules { foodPerCrew: number; habitatSpace: number; baseCaps: Record<Re
   morale: { start: number; fedCap: number; recDeckCap: number; low: number; minDispatch: number; fed: number; recDeck: number; starve: number; overcrowd: number; lowPenalty: number } }
 ```
 
-Content rules: table insertion order is contract (ships iterate Sparrow then Bulwark; objectives evaluate in listed order). `validateContent` returns error strings; tests assert empty and cover unique ids, sane bounds, references, and role coverage. Home station: Kestrel Station. Rules and start: 6 crew, 1 food per crew/day, 6×4 grid, hab-pod houses 3; base caps ore 40 / ice 40 / parts 30 / food 40 / fuel 30 / scrip 100; morale starts 60, fed +1 toward 65, rec-deck +1 toward 80, starving −5, overcrowded −3, low threshold 25 (each positive output −1), dispatch floor 10. Start: ore 10, ice 10, parts 14, food 30, fuel 12, scrip 20; cells 7 hab-pod, 8 hab-pod, 9 depot.
+Content rules: table insertion order is contract (ships iterate Sparrow then Bulwark; objectives evaluate in listed order). `validateContent` returns error strings; tests assert empty and cover unique ids, sane bounds, references, and role coverage. Home station: Kestrel Station. Rules and start: 6 crew, 1 food per crew/day, 6×4 grid, hab-pod houses 3; base caps ore 40 / ice 40 / parts 30 / food 40 / fuel 30 / scrip 100; morale starts 60, fed +1 toward 65, rec-deck +1 toward 80, starving −5, overcrowded −3, low threshold 25 (each positive output −1), dispatch floor 10. Start (after WP-1 numeric tuning): ore 10, ice 24, parts 14, food 30, fuel 24, scrip 20; cells 7 hab-pod, 8 hab-pod, 9 depot.
 
-Modules (cost in parts; daily inputs → outputs): hab-pod 4, houses 3; depot 6, +20 cap to ore/ice/parts/food/fuel; hydro-farm 5, 1 ice → 4 food; fuel-still 5, 2 ice → 2 fuel; ore-smelter 5, 2 ore → 1 part; rec-deck 4, +1 morale/day while below 80.
+Modules (cost in parts; daily inputs → outputs): hab-pod 4, houses 3; depot 6, +20 cap to ore/ice/parts/food/fuel; hydro-farm 5, 1 ice → 6 food; fuel-still 5, 2 ice → 2 fuel; ore-smelter 5, 2 ore → 1 part; rec-deck 4, +1 morale/day while below 80.
 
 Crew (id, name — primary/secondary role): mara-okafor Mara Okafor — pilot/quartermaster; idris-vale Idris Vale — engineer/miner; sunhee-park Sun-Hee Park — miner/engineer; tomas-brandt Tomas Brandt — quartermaster/pilot; nia-adeyemi Nia Adeyemi — medic/surveyor; ovid-sokolov Ovid Sokolov — surveyor/medic.
 
@@ -80,7 +80,7 @@ Ships: sparrow Sparrow — 2 berths, cargo 10, travel factor 1.0; bulwark Bulwar
 
 | Mission | Site | Repeatable | Roles needed | Work days | Cost at dispatch | Reward on return | Morale |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| ice-run | ice-belt | yes | pilot, miner | 1 | — | ice 8 | +1 |
+| ice-run | ice-belt | yes | pilot, miner | 1 | — | ice 10 | +1 |
 | ice-core | ice-belt | no | pilot, miner, surveyor | 2 | — | ice 14, scrip 10 | +3 |
 | ore-haul | ore-shoal | yes | pilot, miner | 1 | — | ore 10 | +1 |
 | ore-seam | ore-shoal | no | pilot, miner, engineer | 2 | — | ore 16 | +3 |
@@ -235,4 +235,4 @@ Non-goals for the POC: combat or ship damage; crew death, skills, traits, or per
 
 ## 11. Balance acceptance
 
-Victory in ≤ 40 days and the starter numbers are the WP-1 acceptance target. WP-1 may tune content values only; schema or id changes return to the Lead before implementation.
+Victory in ≤ 40 days and the starter numbers are the WP-1 acceptance target. WP-1's scripted victory reaches victory on settled day 30 with the tuned start values above. WP-1 may tune content values only; schema or id changes return to the Lead before implementation.
