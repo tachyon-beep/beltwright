@@ -33,7 +33,7 @@ npm run build       -> exit 0 (tsc --noEmit && vite build)
                        dist/index.html                    0.61 kB | gzip 0.36 kB
                        dist/assets/index-BVYTifvs.css     21.27 kB | gzip 4.93 kB
                        dist/assets/index-B2Ehmpre.js     644.58 kB | gzip 166.19 kB
-npm run e2e         -> exit 0; 11 Playwright tests passed (~51 s)
+npm run e2e         -> exit 0; 11 Playwright tests passed
 ```
 
 `npm run e2e` is self-contained: its webServer command runs `npm run build`
@@ -45,6 +45,12 @@ It uses one worker and the Chromium project only, with `--no-sandbox` and
 `--disable-dev-shm-usage` launch args for the WSL/headless environment. No
 production dependency or root config (`package.json`, lockfile, tsconfig,
 Vite/Vitest config, `index.html`) was changed by WP-4.
+
+Timing note: on this WSL2/SwiftShader host the Playwright run normally
+finishes in roughly 50 seconds, but headless Chromium/preview teardown
+occasionally delayed process exit by about two minutes in one of the two clean
+runs. Both runs passed with the same 11 results; the delay is environmental
+and does not affect test outcomes.
 
 ## What the Playwright journeys cover
 
@@ -211,3 +217,7 @@ No other non-owned files were modified.
 - **No real-time E2E waits.** Clock cadence and dayFraction accumulation are
   covered by Vitest with a fake clock; the browser journeys deliberately use
   **Advance day** for determinism.
+- **Intermittent E2E teardown delay.** On this WSL2/SwiftShader host, one of
+  two otherwise identical Playwright runs took about 3 minutes instead of
+  ~50 seconds after all 11 tests had passed. It was process shutdown, not a
+  test failure; see the timing note in "Final gate".
