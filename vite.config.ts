@@ -12,5 +12,8 @@ export default defineConfig({
   },
   build: {
     target: 'es2022',
+    // Three.js makes the single POC bundle ~650 kB minified (~165 kB gzip);
+    // still inside the policy budget, so raise the generic 500 kB warning.
+    chunkSizeWarningLimit: 800,
   },
 });
