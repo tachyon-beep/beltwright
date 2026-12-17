@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Beltwright — renderer preview</title>
+    <style>
+      :root {
+        color-scheme: dark;
+      }
+      html,
+      body {
+        margin: 0;
+        padding: 0;
+      }
+      body {
+        background: #05070d;
+        color: #e8eef8;
+        font-family: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+      }
+      .bw-preview {
+        max-width: 1440px;
+        margin: 0 auto;
+        padding: 20px 24px 40px;
+      }
+      .bw-preview__header {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px 24px;
+        align-items: flex-end;
+        justify-content: space-between;
+        margin-bottom: 14px;
+      }
+      .bw-preview__title {
+        margin: 0;
+        font-size: 20px;
+        letter-spacing: 0.02em;
+      }
+      .bw-preview__sub {
+        margin: 4px 0 0;
+        color: #9fb0c8;
+        font-size: 13px;
+        line-height: 1.4;
+        max-width: 860px;
+      }
+      .bw-preview__controls {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px 14px;
+        align-items: center;
+        font-size: 13px;
+      }
+      .bw-preview__controls label {
+        display: inline-flex;
+        gap: 6px;
+        align-items: center;
+      }
+      .bw-preview__controls button,
+      .bw-preview__controls select {
+        background: #121b2b;
+        color: #dce7f7;
+        border: 1px solid #33506f;
+        border-radius: 4px;
+        padding: 6px 10px;
+        font: inherit;
+        font-size: 13px;
+      }
+      .bw-preview__controls button:hover {
+        background: #1a2a41;
+      }
+      .bw-preview__controls input[type='range'] {
+        width: 140px;
+      }
+      .bw-preview__grid {
+        display: grid;
+        gap: 18px;
+      }
+      figure.bw-preview__panel {
+        margin: 0;
+        background: #0a101c;
+        border: 1px solid #1d2c42;
+        border-radius: 6px;
+        overflow: hidden;
+      }
+      .bw-preview__stage {
+        position: relative;
+        width: 100%;
+        aspect-ratio: 16 / 9;
+        background: #05070d;
+      }
+      .bw-preview__stage canvas {
+        display: block;
+        width: 100%;
+        height: 100%;
+      }
+      .bw-preview__panel figcaption {
+        padding: 8px 12px;
+        font-size: 12px;
+        color: #9fb0c8;
+        border-top: 1px solid #162235;
+      }
+      .bw-preview__statline {
+        margin: 12px 0 0;
+        font-size: 12px;
+        color: #8fa3bd;
+        font-variant-numeric: tabular-nums;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="bw-preview">
+      <header class="bw-preview__header">
+        <div>
+          <h1 class="bw-preview__title">Beltwright renderer preview</h1>
+          <p class="bw-preview__sub">
+            Dev-only harness for WP-2. The station sample shows a built 6×4 pad with
+            every module id, a ghost build preview and a selected cell. The sector
+            sample shows Kestrel Station, the four site set pieces, fixed routes and
+            Sparrow/Bulwark in docked, outbound, working and returning states. This
+            page sweeps <code>dayFraction</code> like the app clock; the renderer
+            itself has no rAF loop. Ambient pulses freeze under the browser's
+            <code>prefers-reduced-motion</code> setting while travel still follows
+            <code>dayFraction</code>.
+          </p>
+        </div>
+        <div class="bw-preview__controls">
+          <label>
+            Scenario
+            <select id="bw-preview-scenario">
+              <option value="cycle">Cycle all phases</option>
+              <option value="docked">Docked</option>
+              <option value="outbound">Outbound</option>
+              <option value="working">Working</option>
+              <option value="returning">Returning</option>
+              <option value="mixed">Mixed</option>
+            </select>
+          </label>
+          <label><input type="checkbox" id="bw-preview-pause" /> Pause sweep</label>
+          <label>
+            dayFraction
+            <input
+              type="range"
+              id="bw-preview-fraction"
+              min="0"
+              max="1"
+              step="0.001"
+              value="0"
+            />
+          </label>
+          <button type="button" id="bw-preview-remount">Remount renderers</button>
+        </div>
+      </header>
+      <div class="bw-preview__grid">
+        <figure class="bw-preview__panel">
+          <div class="bw-preview__stage">
+            <canvas id="bw-preview-station" aria-label="Station view preview"></canvas>
+          </div>
+          <figcaption>
+            Station view — asteroid yard, 6×4 pad, modules, ghost preview at the
+            selected cell, click a pad cell to move the selection.
+          </figcaption>
+        </figure>
+        <figure class="bw-preview__panel">
+          <div class="bw-preview__stage">
+            <canvas id="bw-preview-sector" aria-label="Sector view preview"></canvas>
+          </div>
+          <figcaption>
+            Sector view — Kestrel Station, Kessler Ice Belt, Anvil Ore Shoal, Port
+            Meridian and The Drydock Wreck; click a site or ship to select it.
+          </figcaption>
+        </figure>
+      </div>
+      <p class="bw-preview__statline" id="bw-preview-status">Loading…</p>
+    </div>
+    <script type="module" src="./preview.ts"></script>
+  </body>
+</html>
