@@ -1,0 +1,160 @@
+{
+  "kind": "beltwright-save",
+  "saveVersion": 1,
+  "state": {
+    "day": 3,
+    "status": "playing",
+    "station": {
+      "resources": {
+        "ore": 10,
+        "ice": 22,
+        "parts": 9,
+        "food": 30,
+        "fuel": 22,
+        "scrip": 20
+      },
+      "morale": 62,
+      "grid": {
+        "width": 6,
+        "height": 4,
+        "cells": [
+          {
+            "moduleId": "hydro-farm",
+            "cell": 0,
+            "builtDay": 1
+          },
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          {
+            "moduleId": "hab-pod",
+            "cell": 7,
+            "builtDay": 1
+          },
+          {
+            "moduleId": "hab-pod",
+            "cell": 8,
+            "builtDay": 1
+          },
+          {
+            "moduleId": "depot",
+            "cell": 9,
+            "builtDay": 1
+          },
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ]
+      }
+    },
+    "ships": {
+      "sparrow": {
+        "status": "away",
+        "siteId": "ice-belt",
+        "missionId": "ice-run",
+        "phase": "working",
+        "daysRemaining": 3,
+        "legDays": 2,
+        "workDays": 1
+      },
+      "bulwark": {
+        "status": "docked"
+      }
+    },
+    "crew": {
+      "mara-okafor": {
+        "status": "aboard",
+        "shipId": "sparrow"
+      },
+      "idris-vale": {
+        "status": "aboard",
+        "shipId": "sparrow"
+      },
+      "sunhee-park": {
+        "status": "station"
+      },
+      "tomas-brandt": {
+        "status": "station"
+      },
+      "nia-adeyemi": {
+        "status": "station"
+      },
+      "ovid-sokolov": {
+        "status": "station"
+      }
+    },
+    "missions": {
+      "ice-run": {
+        "completions": 0,
+        "completedDay": null
+      },
+      "ice-core": {
+        "completions": 0,
+        "completedDay": null
+      },
+      "ore-haul": {
+        "completions": 0,
+        "completedDay": null
+      },
+      "ore-seam": {
+        "completions": 0,
+        "completedDay": null
+      },
+      "trade-sell": {
+        "completions": 0,
+        "completedDay": null
+      },
+      "trade-buy": {
+        "completions": 0,
+        "completedDay": null
+      },
+      "trade-charter": {
+        "completions": 0,
+        "completedDay": null
+      },
+      "derelict-recovery": {
+        "completions": 0,
+        "completedDay": null
+      }
+    },
+    "objectives": {
+      "obj-stockpile": {
+        "completedDay": null
+      },
+      "obj-foundry": {
+        "completedDay": null
+      },
+      "obj-trade-lane": {
+        "completedDay": null
+      },
+      "obj-recovery": {
+        "completedDay": null
+      }
+    }
+  },
+  "ui": {
+    "speed": 2,
+    "dayFraction": 0.5,
+    "view": "sector",
+    "selectedShipId": "sparrow",
+    "selectedSiteId": "ice-belt",
+    "onboarding": {
+      "step": 1,
+      "skipped": false
+    }
+  }
+}
