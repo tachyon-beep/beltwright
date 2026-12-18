@@ -126,16 +126,16 @@ day** control; they do not wait on the real-time clock.
 ## Visual and layout review
 
 The final built app was reviewed in Chromium at 1280×720. Screenshots from the
-final CSS are saved in the worktree's `.artifacts/` directory (untracked, not
-committed):
+final build are committed under `docs/screenshots/` and embedded in the
+README:
 
-- `.artifacts/station.png` — day 17 mid-game station view with built modules
+- `docs/screenshots/station.png` — day 17 mid-game station view with built modules
   and an away ship.
-- `.artifacts/sector.png` — Sector view with voxel set pieces, route labels,
+- `docs/screenshots/sector.png` — Sector view with voxel set pieces, route labels,
   ship markers, and site status.
-- `.artifacts/dispatch.png` — Sector dispatch with site, mission, Bulwark, and
+- `docs/screenshots/dispatch.png` — Sector dispatch with site, mission, Bulwark, and
   explicitly selected crew showing the Ready preview.
-- `.artifacts/victory.png` — victory overlay with the run-complete top-bar
+- `docs/screenshots/victory.png` — victory overlay with the run-complete top-bar
   state and log entries behind it.
 
 Layout measurements at 1280×720 show the fresh game fitting without panel

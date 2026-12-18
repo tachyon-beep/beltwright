@@ -25,6 +25,18 @@ The design and engineering records for the process live in
 `.switchyard/ARCHITECTURE.md` and `.switchyard/POLICY.md`; they are process
 records, not required to play.
 
+## Screenshots
+
+These are 1280×720 captures from the final build. They are documentation only
+and are not loaded by the app.
+
+| Station view | Sector view |
+| :---: | :---: |
+| [![Beltwright station view: Kestrel Station mid-run](docs/screenshots/station.png)](docs/screenshots/station.png) | [![Beltwright sector view: Kestrel Station and four surrounding locations](docs/screenshots/sector.png)](docs/screenshots/sector.png) |
+| **Station view** — Kestrel Station mid-run with built modules, an away ship, objectives, and event log. | **Sector view** — Kestrel Station and the four surrounding voxel locations, routes, ships, and labels. |
+| [![Beltwright dispatch panel: explicit crew and ship selection](docs/screenshots/dispatch.png)](docs/screenshots/dispatch.png) | [![Beltwright victory overlay](docs/screenshots/victory.png)](docs/screenshots/victory.png) |
+| **Dispatch** — explicit ship and crew selection with the live rule-check preview. | **Victory** — all four objectives complete, with the run-complete summary open. |
+
 ## Requirements
 
 - Node.js 22 or newer and npm.
@@ -33,7 +45,8 @@ records, not required to play.
   panels around the stage.
 
 The built app makes no runtime network requests and uses no CDN, remote font,
-or binary asset. All visuals are procedural voxels and CSS.
+or binary runtime asset. All in-game visuals are procedural voxels and CSS.
+The screenshots under `docs/screenshots/` are documentation captures only.
 
 ## Quick start
 
@@ -256,7 +269,8 @@ mid-mission saves; a defeat/mutiny state; a content editor, mods, i18n,
 audio, mobile/touch, gamepad, orbit camera, minimap, or a 2D/WebGL-fallback
 renderer; backend, accounts, multiplayer, CI, or deployment; canvas pixel or
 visual-regression tests. Runtime network calls, CDNs, remote fonts, and binary
-assets are excluded.
+runtime assets are excluded; the documentation screenshots live under
+`docs/screenshots/`.
 
 ## Source layout
 
@@ -269,12 +283,13 @@ src/ui/         DOM shell, bindings, onboarding copy, labels, focus helpers
 src/styles/     CSS tokens and layout/theme styles
 src/main.ts     browser entry: shell, renderer, controller wiring
 tests/e2e/      Playwright journeys, diagnostics helpers, sim-built fixtures
-docs/           QA record
+docs/           QA record and README screenshots
 .switchyard/    architecture and policy records for the Switch Yard process
 ```
 
-Build output (`dist/`), Playwright output (`test-results/`), and local
-screenshots (`.artifacts/`) are not committed.
+Build output (`dist/`), Playwright output (`test-results/`), and local review
+artifacts (`.artifacts/`, `.switchyard/artifacts/`) are not committed. The
+README screenshots are committed under `docs/screenshots/`.
 
 ## Tests and QA
 
