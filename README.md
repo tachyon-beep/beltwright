@@ -6,9 +6,24 @@ feed and house six named crew, and dispatch the ships *Sparrow* and *Bulwark*
 on mining, trade, and recovery missions. Latch all four objectives to secure
 the station and complete the run.
 
-The project is a Switch Yard integration demo. The design and engineering
-records for that process live in `.switchyard/ARCHITECTURE.md` and
-`.switchyard/POLICY.md`; they are process records, not required to play.
+## Provenance
+
+This repository is the output of a single **zero-shot prompt** run through
+**Switch Yard**, the multi-agent integration-yard workflow. The prompt asked
+for a simple browser voxel station-management POC — a station, surrounding
+locations, and ships that travel between them — while exercising Switch Yard
+end to end. The game was built from that one prompt with no human design or
+implementation feedback while the yard ran.
+
+Switch Yard staffed a Lead, an ATC, a Policy Lead, an Architecture Lead, and
+three work lanes. They produced and landed four packages: simulation/content,
+voxel renderer, DOM UI/controller, and integration QA/documentation. The run
+spent **48.4M tokens** and finished with 137 unit tests and 11 browser E2E
+journeys passing.
+
+The design and engineering records for the process live in
+`.switchyard/ARCHITECTURE.md` and `.switchyard/POLICY.md`; they are process
+records, not required to play.
 
 ## Requirements
 
